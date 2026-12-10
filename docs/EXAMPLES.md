@@ -87,3 +87,14 @@ PY
 ```
 
 Frame is `base_link`. Treat z as a size-prior estimate, not a depth camera. The pick node snaps z to the table plane before IK.
+
+## (g) Classical pick policy: abort and diagnostics
+
+Not a learned policy. See [`POLICY.md`](POLICY.md).
+
+```bash
+ros2 service call /cell/abort std_srvs/srv/Trigger
+ros2 topic echo /diagnostics --once
+```
+
+`/diagnostics` reports `state`, `cycles`, `ik_fails`, `aborts`, and `learned=false`. Cycle rows append to `~/.cache/ros2_perception_target/cycles.jsonl`.

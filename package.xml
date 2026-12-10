@@ -5,7 +5,7 @@
   <version>0.1.0</version>
   <description>
     ROS 2 Jazzy vision-guided pick-and-place cell: cup detection to a TF
-    target, then a scripted 6-axis pick/place. No policy is trained.
+    target, then a classical pick policy (FSM + IK). No policy is trained.
   </description>
   <maintainer email="alimhannurekenov@gmail.com">Alimhan Nurekenov</maintainer>
   <license>MIT</license>
@@ -20,6 +20,8 @@
   <exec_depend>tf2_geometry_msgs</exec_depend>
   <exec_depend>robot_state_publisher</exec_depend>
   <exec_depend>rviz2</exec_depend>
+  <exec_depend>diagnostic_msgs</exec_depend>
+  <exec_depend>std_srvs</exec_depend>
 
   <test_depend>python3-pytest</test_depend>
 

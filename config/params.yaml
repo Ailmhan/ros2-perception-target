@@ -53,3 +53,5 @@ pick_place:
     dwell_seconds: 0.2
     rate_hz: 40.0
     stable_frames: 2
+    lost_target_s: 2.0
+    min_score: 0.35

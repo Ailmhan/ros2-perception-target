@@ -1,8 +1,8 @@
 # ros2-perception-target
 
-ROS 2 **Jazzy** vision-guided pick cell: one detector, one class, a point in the robot frame, then a scripted 6-axis pick.
+ROS 2 **Jazzy** vision-guided pick cell: detector → pose in the robot frame → **classical pick policy**.
 
-A node runs **off-the-shelf YOLOv8n** on a replayed camera stream, keeps only **cup**, estimates a 3D point with a pinhole model, and publishes that point as **TF `target`** in **`base_link`**. The pick node snaps z to the table plane, solves closed-form IK with the tool pointing down, and interpolates joint space: approach → grasp → lift → place. Motion is **not** a learned policy.
+A node runs **off-the-shelf YOLOv8n** on a replayed camera stream, keeps only **cup**, estimates a 3D point with a pinhole model, and publishes that point as **TF `target`** in **`base_link`**. `PickPolicy` (`observe` / `act`) snaps z to the table plane, gates the workspace, retries IK with XY jitter, interpolates joints, and can abort to home. Same interface a learned policy would have. **No weights. No RL.** Details: [`docs/POLICY.md`](docs/POLICY.md).
 
 Author: **Alimhan Nurekenov** (Astana).
 
@@ -15,19 +15,19 @@ JPEG replay  →  YOLOv8n (cup)  →  PoseStamped /perception/target in base_lin
                                          ↓
                               snap z to the table plane
                                          ↓
-                         closed-form IK, tool pointing down
+                         PickPolicy: workspace gate + IK (+ jitter) + abort
                                          ↓
-                 approach → grasp → lift → place → home   (scripted)
+                 approach → grasp → lift → place → home
 ```
 
-Live topics: `/camera/image_raw`, `/perception/debug_image`, `/perception/target`, `/joint_states`, `/cell/state`, `/cell/cycle_ms`.
+Live topics: `/camera/image_raw`, `/perception/debug_image`, `/perception/target`, `/joint_states`, `/cell/state`, `/cell/cycle_ms`, `/diagnostics`. Abort: `ros2 service call /cell/abort std_srvs/srv/Trigger`.
 
 Copy-paste: [`docs/EXAMPLES.md`](docs/EXAMPLES.md). Failure modes: [`docs/RUNBOOK.md`](docs/RUNBOOK.md).
 
 ## What this is not
 
 - Not a real arm. The URDF is a visual stand-in. There is no controller, no force, no commissioned cell.
-- Not a trained robot policy. Joints follow a cosine interpolation after IK.
+- Not a **trained** robot policy. `PickPolicy` is an FSM + IK (`docs/POLICY.md`). There is no PPO, no BC, no checkpoint.
 - Not Isaac Sim, Gazebo, or MoveIt.
 - Not a fine-tuned detector. Weights are official Ultralytics **YOLOv8n** (`yolov8n.pt`, COCO). Runtime class filter: **cup** (index 41).
 - Not a depth camera and not a calibrated lens. Depth is `0.10 m × fy / bbox_height` (assumed mug height). Intrinsics are a 60° pinhole from image size.
@@ -42,8 +42,9 @@ detector      →  /perception/detections  (vision_msgs/Detection2DArray, cup on
 target_tf     →  /perception/target      (geometry_msgs/PoseStamped, frame base_link)
               →  /perception/target_marker
               →  TF base_link → target
-pick_place    →  /joint_states           (6-axis + gripper)
-              →  /cell/state  /cell/cycle_ms
+pick_place    →  PickPolicy.act()        (classical; not learned)
+              →  /joint_states           (6-axis + gripper)
+              →  /cell/state  /cell/cycle_ms  /cell/abort  /diagnostics
               →  /cell/pick_marker (green)  /cell/place_marker (orange)
 ```
 
@@ -161,7 +162,7 @@ python3 scripts/evaluate.py
 1. Camera is a JPEG replay, not a driver on a robot.
 2. Depth is a size prior, not RGB-D or stereo. The pick node then snaps z to a table plane.
 3. One class. Anything that is not a cup is ignored (`class_id:=39` switches the filter to bottle; it does not train).
-4. The 6-axis URDF is not a real mechanism. No collision checking, no grasp contact, no controller.
+4. The 6-axis URDF is not a real mechanism. No mesh collision, no grasp contact, no joint controller. The policy retries IK and can abort; that is not contact.
 5. Eval is image-level presence, not bbox IoU against a COCO-style annotation file.
 
 ## GitHub
