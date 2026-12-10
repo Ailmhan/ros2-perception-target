@@ -1,0 +1,254 @@
+{
+  "detector": "YOLOv8n off-the-shelf (Ultralytics, COCO, not fine-tuned)",
+  "class": "cup",
+  "n": 30,
+  "tp": 13,
+  "fp": 0,
+  "fn": 2,
+  "tn": 15,
+  "precision": 1.0,
+  "recall": 0.867,
+  "inference_ms_mean": 110.9,
+  "rows": [
+    {
+      "file": "00_Coffee_mug.jpg",
+      "has_cup": true,
+      "predicted": true,
+      "score": 0.94,
+      "inference_ms": 1059.3,
+      "outcome": "TP"
+    },
+    {
+      "file": "01_A_small_cup_of_coffee.JPG",
+      "has_cup": true,
+      "predicted": true,
+      "score": 0.915,
+      "inference_ms": 49.9,
+      "outcome": "TP"
+    },
+    {
+      "file": "02_Cappuccino.jpg",
+      "has_cup": true,
+      "predicted": false,
+      "score": null,
+      "inference_ms": null,
+      "outcome": "FN"
+    },
+    {
+      "file": "03_Espresso_Coffee.jpg",
+      "has_cup": true,
+      "predicted": true,
+      "score": 0.964,
+      "inference_ms": 38.4,
+      "outcome": "TP"
+    },
+    {
+      "file": "04_Mug.jpg",
+      "has_cup": true,
+      "predicted": true,
+      "score": 0.938,
+      "inference_ms": 48.3,
+      "outcome": "TP"
+    },
+    {
+      "file": "05_Amazon_Echo_Dot__virtual_digital_assistant__with_normal_coffee_mug_as_size_compa.jpg",
+      "has_cup": true,
+      "predicted": true,
+      "score": 0.976,
+      "inference_ms": 34.2,
+      "outcome": "TP"
+    },
+    {
+      "file": "06_Coffee_Mug_on_Desk.jpg",
+      "has_cup": true,
+      "predicted": true,
+      "score": 0.71,
+      "inference_ms": 38.6,
+      "outcome": "TP"
+    },
+    {
+      "file": "07_Coffee_Mug_on_table_with_creamer.jpg",
+      "has_cup": true,
+      "predicted": true,
+      "score": 0.892,
+      "inference_ms": 25.2,
+      "outcome": "TP"
+    },
+    {
+      "file": "08_Coffee_in_a_mug_clip_art.png",
+      "has_cup": true,
+      "predicted": true,
+      "score": 0.794,
+      "inference_ms": 28.2,
+      "outcome": "TP"
+    },
+    {
+      "file": "09_Coffee_mug__90973_.jpg",
+      "has_cup": true,
+      "predicted": true,
+      "score": 0.965,
+      "inference_ms": 26.2,
+      "outcome": "TP"
+    },
+    {
+      "file": "10_Coffee_mug_by_the_window_in_the_rainy_winter.jpg",
+      "has_cup": true,
+      "predicted": true,
+      "score": 0.768,
+      "inference_ms": 24.4,
+      "outcome": "TP"
+    },
+    {
+      "file": "11_Coffee_mug_on_table.jpg",
+      "has_cup": true,
+      "predicted": true,
+      "score": 0.939,
+      "inference_ms": 23.8,
+      "outcome": "TP"
+    },
+    {
+      "file": "12_Coffee_mugs.jpg",
+      "has_cup": true,
+      "predicted": true,
+      "score": 0.864,
+      "inference_ms": 21.3,
+      "outcome": "TP"
+    },
+    {
+      "file": "13_Coffee_mugs_cups.jpg",
+      "has_cup": true,
+      "predicted": true,
+      "score": 0.882,
+      "inference_ms": 24.1,
+      "outcome": "TP"
+    },
+    {
+      "file": "14_IBM_merchandising_coffee_mug_with_company_logo.jpg",
+      "has_cup": true,
+      "predicted": false,
+      "score": null,
+      "inference_ms": null,
+      "outcome": "FN"
+    },
+    {
+      "file": "15_Laptop_computer.jpg",
+      "has_cup": false,
+      "predicted": false,
+      "score": null,
+      "inference_ms": null,
+      "outcome": "TN"
+    },
+    {
+      "file": "16_Bicycle.jpg",
+      "has_cup": false,
+      "predicted": false,
+      "score": null,
+      "inference_ms": null,
+      "outcome": "TN"
+    },
+    {
+      "file": "17_Wooden_table.jpg",
+      "has_cup": false,
+      "predicted": false,
+      "score": null,
+      "inference_ms": null,
+      "outcome": "TN"
+    },
+    {
+      "file": "18_Computer_keyboard.jpg",
+      "has_cup": false,
+      "predicted": false,
+      "score": null,
+      "inference_ms": null,
+      "outcome": "TN"
+    },
+    {
+      "file": "19_Computer_mouse.jpg",
+      "has_cup": false,
+      "predicted": false,
+      "score": null,
+      "inference_ms": null,
+      "outcome": "TN"
+    },
+    {
+      "file": "20_Empty_room.jpg",
+      "has_cup": false,
+      "predicted": false,
+      "score": null,
+      "inference_ms": null,
+      "outcome": "TN"
+    },
+    {
+      "file": "21_Park_bench.jpg",
+      "has_cup": false,
+      "predicted": false,
+      "score": null,
+      "inference_ms": null,
+      "outcome": "TN"
+    },
+    {
+      "file": "22_Spoon.jpg",
+      "has_cup": false,
+      "predicted": false,
+      "score": null,
+      "inference_ms": null,
+      "outcome": "TN"
+    },
+    {
+      "file": "23_Fork.jpg",
+      "has_cup": false,
+      "predicted": false,
+      "score": null,
+      "inference_ms": null,
+      "outcome": "TN"
+    },
+    {
+      "file": "24_Plate.jpg",
+      "has_cup": false,
+      "predicted": false,
+      "score": null,
+      "inference_ms": null,
+      "outcome": "TN"
+    },
+    {
+      "file": "25_Backpack.jpg",
+      "has_cup": false,
+      "predicted": false,
+      "score": null,
+      "inference_ms": null,
+      "outcome": "TN"
+    },
+    {
+      "file": "26_Umbrella.jpg",
+      "has_cup": false,
+      "predicted": false,
+      "score": null,
+      "inference_ms": null,
+      "outcome": "TN"
+    },
+    {
+      "file": "27_Wristwatch.jpg",
+      "has_cup": false,
+      "predicted": false,
+      "score": null,
+      "inference_ms": null,
+      "outcome": "TN"
+    },
+    {
+      "file": "28_Barack_Obama_trying_differents_desk_chairs_in_the_Oval_Office.jpg",
+      "has_cup": false,
+      "predicted": false,
+      "score": null,
+      "inference_ms": null,
+      "outcome": "TN"
+    },
+    {
+      "file": "29_Buerostuhl__fcm_.jpg",
+      "has_cup": false,
+      "predicted": false,
+      "score": null,
+      "inference_ms": null,
+      "outcome": "TN"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+image_replay:
+  ros__parameters:
+    image_dir: ""
+    frame_id: camera_optical_frame
+    rate_hz: 2.0
+    loop: true
+
+detector:
+  ros__parameters:
+    model_path: ""
+    conf: 0.35
+    device: cpu
+    image_topic: /camera/image_raw
+    detections_topic: /perception/detections
+    debug_image_topic: /perception/debug_image
+    inference_ms_topic: /perception/inference_ms
+
+target_tf:
+  ros__parameters:
+    detections_topic: /perception/detections
+    camera_info_topic: /camera/camera_info
+    pose_topic: /perception/target
+    marker_topic: /perception/target_marker
+    target_frame: target
+    robot_frame: base_link
+    optical_frame: camera_optical_frame
+    object_height_m: 0.10
+    cup_class_id: 41
+    min_score: 0.35
+
+scripted_motion:
+  ros__parameters:
+    robot_frame: base_link
+    ee_frame: ee_link
+    target_frame: target
+    pose_topic: /perception/target
+    home: [0.12, 0.00, 0.22]
+    approach_offset: [0.0, 0.0, 0.08]
+    rate_hz: 30.0
+    move_seconds: 2.0
+    hold_seconds: 1.0

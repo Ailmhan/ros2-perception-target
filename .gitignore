@@ -1,0 +1,34 @@
+# Build
+build/
+install/
+log/
+*.egg-info/
+__pycache__/
+*.pyc
+.pytest_cache/
+.colcon/
+.ruff_cache/
+
+# Models (downloaded by scripts/download_assets.py)
+models/*.pt
+models/*.onnx
+models/*.engine
+
+# Large eval images (labels are committed)
+data/eval/images/
+data/samples/*.jpg
+data/samples/*.jpeg
+data/samples/*.png
+data/samples/*.JPG
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
+
+# Recordings produced locally
+media/*.mp4
+media/*.mkv
+*.bag
+*.mcap

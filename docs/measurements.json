@@ -1,0 +1,96 @@
+{
+  "machine": {
+    "os": "Ubuntu 24.04",
+    "ros": "ROS 2 Jazzy",
+    "cpu": "Intel(R) Xeon(R) Processor",
+    "gpu": "none (CPU only)"
+  },
+  "n_success": 10,
+  "n_requested": 10,
+  "e2e_ms_mean": 31.54,
+  "e2e_ms_min": 26.36,
+  "e2e_ms_max": 39.94,
+  "inference_ms_mean": 28.92,
+  "trials": [
+    {
+      "trial": 1,
+      "e2e_ms": 30.79,
+      "inference_ms": 0.0,
+      "x": 0.3698,
+      "y": -0.0131,
+      "z": 0.2647
+    },
+    {
+      "trial": 2,
+      "e2e_ms": 30.08,
+      "inference_ms": 29.85,
+      "x": 0.3296,
+      "y": 0.0085,
+      "z": 0.2588
+    },
+    {
+      "trial": 3,
+      "e2e_ms": 37.53,
+      "inference_ms": 29.85,
+      "x": 0.3298,
+      "y": 0.0263,
+      "z": 0.2893
+    },
+    {
+      "trial": 4,
+      "e2e_ms": 30.35,
+      "inference_ms": 29.85,
+      "x": 0.3442,
+      "y": 0.0492,
+      "z": 0.2638
+    },
+    {
+      "trial": 5,
+      "e2e_ms": 31.98,
+      "inference_ms": 29.85,
+      "x": 0.267,
+      "y": -0.0091,
+      "z": 0.3251
+    },
+    {
+      "trial": 6,
+      "e2e_ms": 26.36,
+      "inference_ms": 29.85,
+      "x": 0.2954,
+      "y": -0.0038,
+      "z": 0.3028
+    },
+    {
+      "trial": 7,
+      "e2e_ms": 27.14,
+      "inference_ms": 29.85,
+      "x": 0.3163,
+      "y": 0.0017,
+      "z": 0.2897
+    },
+    {
+      "trial": 8,
+      "e2e_ms": 30.86,
+      "inference_ms": 27.07,
+      "x": 0.3698,
+      "y": -0.0131,
+      "z": 0.2647
+    },
+    {
+      "trial": 9,
+      "e2e_ms": 30.41,
+      "inference_ms": 27.07,
+      "x": 0.3296,
+      "y": 0.0085,
+      "z": 0.2588
+    },
+    {
+      "trial": 10,
+      "e2e_ms": 39.94,
+      "inference_ms": 27.07,
+      "x": 0.3298,
+      "y": 0.0263,
+      "z": 0.2893
+    }
+  ]
+}

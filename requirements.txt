@@ -1,0 +1,5 @@
+# CPU detector stack. Install the PyTorch CPU wheel first on machines without NVIDIA:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+ultralytics>=8.3
+numpy
+opencv-python
