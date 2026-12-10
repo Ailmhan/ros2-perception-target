@@ -133,21 +133,11 @@ python3 scripts/evaluate.py
 5. No controller, no collision checking, no grasp.
 6. Eval is image-level presence, not bbox IoU against a COCO-style annotation file.
 
-## Publish to GitHub (not done from this machine)
+## GitHub
 
-This tree is a complete git repo on `main`. It is **not** on GitHub until you push. Intended name: `Ailmhan/ros2-perception-target`.
+Public: [https://github.com/Ailmhan/ros2-perception-target](https://github.com/Ailmhan/ros2-perception-target)
 
-```bash
-cd /agent/ros2-perception-target   # or your clone of this folder
-gh auth login
-# if the empty repo does not exist yet:
-gh repo create Ailmhan/ros2-perception-target --public --source=. --remote=origin --push
-# if you already created the empty repo on github.com/Ailmhan:
-git remote add origin https://github.com/Ailmhan/ros2-perception-target.git
-git push -u origin main
-```
-
-Do not force-push over other projects. This is a new repo, not a dump of existing GitHub history.
+This is a new repository. It is not a dump of other GitHub history.
 
 ## License
 
