@@ -1,17 +1,33 @@
 # ros2-perception-target
 
-ROS 2 **Jazzy** demo: one detector, one class, a point in the robot frame.
+ROS 2 **Jazzy** vision-guided pick cell: one detector, one class, a point in the robot frame, then a scripted 6-axis pick.
 
-A node runs **off-the-shelf YOLOv8n** on a replayed camera stream, keeps only **cup**, estimates a 3D point with a pinhole model, and publishes that point as **TF `target`** in **`base_link`**. RViz shows the debug image, the orange marker, and a scripted `ee_link` that eases toward the target. Motion is **not** a learned policy.
+A node runs **off-the-shelf YOLOv8n** on a replayed camera stream, keeps only **cup**, estimates a 3D point with a pinhole model, and publishes that point as **TF `target`** in **`base_link`**. The pick node snaps z to the table plane, solves closed-form IK with the tool pointing down, and interpolates joint space: approach → grasp → lift → place. Motion is **not** a learned policy.
 
 Author: **Alimhan Nurekenov** (Astana).
 
-![RViz: cup box, TF frames, orange target marker in base_link](docs/rviz.jpg)
+![RViz: 6-axis tabletop arm, green PICK, orange PLACE, cup box on the debug image](docs/pick-cell.jpg)
+
+## One-screen loop
+
+```
+JPEG replay  →  YOLOv8n (cup)  →  PoseStamped /perception/target in base_link
+                                         ↓
+                              snap z to the table plane
+                                         ↓
+                         closed-form IK, tool pointing down
+                                         ↓
+                 approach → grasp → lift → place → home   (scripted)
+```
+
+Live topics: `/camera/image_raw`, `/perception/debug_image`, `/perception/target`, `/joint_states`, `/cell/state`, `/cell/cycle_ms`.
+
+Copy-paste: [`docs/EXAMPLES.md`](docs/EXAMPLES.md). Failure modes: [`docs/RUNBOOK.md`](docs/RUNBOOK.md).
 
 ## What this is not
 
-- Not a real arm. `ee_link` is a TF. There is no gripper, no robot, no cell.
-- Not a trained robot policy. The end-effector path is a cosine interpolation.
+- Not a real arm. The URDF is a visual stand-in. There is no controller, no force, no commissioned cell.
+- Not a trained robot policy. Joints follow a cosine interpolation after IK.
 - Not Isaac Sim, Gazebo, or MoveIt.
 - Not a fine-tuned detector. Weights are official Ultralytics **YOLOv8n** (`yolov8n.pt`, COCO). Runtime class filter: **cup** (index 41).
 - Not a depth camera and not a calibrated lens. Depth is `0.10 m × fy / bbox_height` (assumed mug height). Intrinsics are a 60° pinhole from image size.
@@ -26,10 +42,12 @@ detector      →  /perception/detections  (vision_msgs/Detection2DArray, cup on
 target_tf     →  /perception/target      (geometry_msgs/PoseStamped, frame base_link)
               →  /perception/target_marker
               →  TF base_link → target
-scripted_motion → TF base_link → ee_link   (scripted, no policy)
+pick_place    →  /joint_states           (6-axis + gripper)
+              →  /cell/state  /cell/cycle_ms
+              →  /cell/pick_marker (green)  /cell/place_marker (orange)
 ```
 
-Fixed frames from the URDF / static publisher: `world` → `base_link` → `camera_link` → `camera_optical_frame`.
+Fixed frames from the URDF / static publisher: `world` → `base_link`, `camera_link` → `camera_optical_frame`. Camera extrinsics are unchanged from the first demo so cup projections land on the table.
 
 ## How to run (Ubuntu 24.04, ROS 2 Jazzy)
 
@@ -50,7 +68,7 @@ cd ~/ros2_ws
 colcon build --symlink-install --packages-select ros2_perception_target
 source install/setup.bash
 
-# 5. RViz
+# 5. RViz pick cell
 ros2 launch ros2_perception_target perception_demo.launch.py
 ```
 
@@ -64,24 +82,17 @@ Check:
 
 ```bash
 ros2 topic echo /perception/target --once
-ros2 run tf2_ros tf2_echo base_link target
+ros2 topic echo /cell/state --once
+python3 -m pytest test -q
 ```
-
-More failure modes: [`docs/RUNBOOK.md`](docs/RUNBOOK.md).
 
 ## Measurements (this machine)
 
-Recorded **10 December 2026, 17:45 Asia/Almaty (UTC+5)** on the machine that built this repo.
+Recorded **10 December 2026** on the machine that built this repo. Ubuntu 24.04.5 LTS, ROS 2 Jazzy, Intel Xeon 4 cores, no GPU. Detector: YOLOv8n, Ultralytics 8.4.232, PyTorch 2.15.0+cpu, **not fine-tuned**, class cup only.
 
-| | |
-| --- | --- |
-| OS | Ubuntu 24.04.5 LTS |
-| ROS | ROS 2 Jazzy |
-| CPU | Intel Xeon, 4 cores, no GPU |
-| Detector | YOLOv8n, Ultralytics 8.4.232, PyTorch 2.15.0+cpu, **not fine-tuned** |
-| Class | cup only |
+### Image → target (warm, 10 trials)
 
-Warm graph, 10 consecutive image→`/perception/target` matches (header stamp). Trial 1 has no inference sample (the `/perception/inference_ms` topic had not been read yet); e2e is still valid.
+Recorded 17:45 Asia/Almaty (UTC+5). Trial 1 has no inference sample (the `/perception/inference_ms` topic had not been read yet); e2e is still valid.
 
 | trial | e2e_ms | inference_ms | x (m) | y (m) | z (m) |
 | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -101,10 +112,31 @@ Warm graph, 10 consecutive image→`/perception/target` matches (header stamp). 
 
 The first 10-trial pass on a cold graph (RViz still starting) queued four frames at 0.26–2.3 s. Quote the warm table. Raw JSON: [`docs/measurements.json`](docs/measurements.json).
 
-Repeat on a running launch:
-
 ```bash
 ros2 run ros2_perception_target measure_latency
+```
+
+### Pick cycles
+
+Recorded 13:12 UTC, 10 December 2026, same machine. Approach → grasp → lift → place → home. **10 / 10** cycles completed. Motion is scripted; the 7800 ms is joint-space interpolation time (six 1.2 s moves + two 0.2 s gripper dwells, plus a couple of ticks), not contact.
+
+| trial | cycle_ms |
+| ---: | ---: |
+| 1 | 7800 |
+| 2 | 7800 |
+| 3 | 7800 |
+| 4 | 7800 |
+| 5 | 7800 |
+| 6 | 7800 |
+| 7 | 7800 |
+| 8 | 7800 |
+| 9 | 7800 |
+| 10 | 7800 |
+
+Mean **7800 ms**. Raw JSON: [`docs/pick_cycles.json`](docs/pick_cycles.json). Clip: [`docs/pick-cell.mp4`](docs/pick-cell.mp4).
+
+```bash
+ros2 run ros2_perception_target measure_cycles
 ```
 
 ## Held-out stills (30 frames)
@@ -127,11 +159,10 @@ python3 scripts/evaluate.py
 ## Honest gaps
 
 1. Camera is a JPEG replay, not a driver on a robot.
-2. Depth is a size prior, not RGB-D or stereo.
-3. One class. Anything that is not a cup is ignored.
-4. `ee_link` does not track a real mechanism.
-5. No controller, no collision checking, no grasp.
-6. Eval is image-level presence, not bbox IoU against a COCO-style annotation file.
+2. Depth is a size prior, not RGB-D or stereo. The pick node then snaps z to a table plane.
+3. One class. Anything that is not a cup is ignored (`class_id:=39` switches the filter to bottle; it does not train).
+4. The 6-axis URDF is not a real mechanism. No collision checking, no grasp contact, no controller.
+5. Eval is image-level presence, not bbox IoU against a COCO-style annotation file.
 
 ## GitHub
 

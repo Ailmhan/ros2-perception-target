@@ -1,0 +1,52 @@
+{
+  "recorded_utc": "2026-12-10T13:12:00Z",
+  "os": "Ubuntu 24.04",
+  "ros": "ROS 2 Jazzy",
+  "cpu": "Intel Xeon, 4 cores, no GPU",
+  "n": 10,
+  "cycle_ms_mean": 7799.9,
+  "cycle_ms_min": 7799.8,
+  "cycle_ms_max": 7800.0,
+  "trials": [
+    {
+      "trial": 1,
+      "cycle_ms": 7799.9
+    },
+    {
+      "trial": 2,
+      "cycle_ms": 7799.9
+    },
+    {
+      "trial": 3,
+      "cycle_ms": 7799.9
+    },
+    {
+      "trial": 4,
+      "cycle_ms": 7800.0
+    },
+    {
+      "trial": 5,
+      "cycle_ms": 7800.0
+    },
+    {
+      "trial": 6,
+      "cycle_ms": 7800.0
+    },
+    {
+      "trial": 7,
+      "cycle_ms": 7800.0
+    },
+    {
+      "trial": 8,
+      "cycle_ms": 7799.9
+    },
+    {
+      "trial": 9,
+      "cycle_ms": 7799.8
+    },
+    {
+      "trial": 10,
+      "cycle_ms": 7799.9
+    }
+  ]
+}

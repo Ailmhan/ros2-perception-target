@@ -20,6 +20,7 @@ class DetectorNode(Node):
         self.declare_parameter("model_path", "")
         self.declare_parameter("conf", 0.35)
         self.declare_parameter("device", "cpu")
+        self.declare_parameter("class_id", 41)
         self.declare_parameter("image_topic", "/camera/image_raw")
         self.declare_parameter("detections_topic", "/perception/detections")
         self.declare_parameter("debug_image_topic", "/perception/debug_image")
@@ -30,10 +31,13 @@ class DetectorNode(Node):
         )
         conf = float(self.get_parameter("conf").value)
         device = self.get_parameter("device").get_parameter_value().string_value
+        class_id = int(self.get_parameter("class_id").value)
+        self._detector = CupDetector(model_path, conf=conf, device=device, class_id=class_id)
+        self._class_name = self._detector.class_name
         self.get_logger().info(
-            f"Loading off-the-shelf YOLOv8n from {model_path} (class=cup, not fine-tuned)"
+            f"Loading off-the-shelf YOLOv8n from {model_path} "
+            f"(class={self._class_name} id={class_id}, not fine-tuned)"
         )
-        self._detector = CupDetector(model_path, conf=conf, device=device)
         self._pub_det = self.create_publisher(
             Detection2DArray, self.get_parameter("detections_topic").value, 10
         )
@@ -74,7 +78,7 @@ class DetectorNode(Node):
             cv2.rectangle(debug, p1, p2, (0, 180, 255), 2)
             cv2.putText(
                 debug,
-                f"cup {det.score:.2f}  {det.inference_ms:.0f} ms",
+                f"{det.class_name} {det.score:.2f}  {det.inference_ms:.0f} ms",
                 (p1[0], max(p1[1] - 8, 16)),
                 cv2.FONT_HERSHEY_SIMPLEX,
                 0.6,
@@ -85,7 +89,7 @@ class DetectorNode(Node):
         else:
             cv2.putText(
                 debug,
-                "no cup",
+                f"no {self._class_name}",
                 (12, 28),
                 cv2.FONT_HERSHEY_SIMPLEX,
                 0.8,

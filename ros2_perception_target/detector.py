@@ -1,6 +1,7 @@
-"""Off-the-shelf YOLOv8n cup detector. Not fine-tuned.
+"""Off-the-shelf YOLOv8n detector. Not fine-tuned.
 
-Class: COCO ``cup`` (Ultralytics index 41). Weights: official ``yolov8n.pt``.
+Default class: COCO ``cup`` (Ultralytics index 41). Weights: official ``yolov8n.pt``.
+Class is a runtime filter, not a trained head.
 """
 
 from __future__ import annotations
@@ -36,6 +37,7 @@ class CupDetector:
         model_path: str | Path,
         conf: float = 0.35,
         device: str = "cpu",
+        class_id: int = CUP_CLASS_ID,
     ) -> None:
         from ultralytics import YOLO
 
@@ -47,15 +49,18 @@ class CupDetector:
             )
         self.conf = conf
         self.device = device
+        self.class_id = int(class_id)
         self.model = YOLO(str(self.model_path))
+        names = getattr(self.model, "names", {}) or {}
+        self.class_name = str(names.get(self.class_id, CUP_CLASS_NAME if self.class_id == CUP_CLASS_ID else self.class_id))
 
     def detect(self, bgr: np.ndarray) -> Optional[Detection]:
-        """Return the highest-scoring cup, or None."""
+        """Return the highest-scoring box of the configured class, or None."""
         t0 = time.perf_counter()
         results = self.model.predict(
             bgr,
             conf=self.conf,
-            classes=[CUP_CLASS_ID],
+            classes=[self.class_id],
             verbose=False,
             device=self.device,
         )
@@ -72,7 +77,7 @@ class CupDetector:
         return Detection(
             bbox=BBox(x1=x1, y1=y1, x2=x2, y2=y2),
             score=float(scores[best]),
-            class_id=CUP_CLASS_ID,
-            class_name=CUP_CLASS_NAME,
+            class_id=self.class_id,
+            class_name=self.class_name,
             inference_ms=inference_ms,
         )

@@ -4,8 +4,8 @@
   <name>ros2_perception_target</name>
   <version>0.1.0</version>
   <description>
-    ROS 2 Jazzy demo: off-the-shelf cup detection to a 3D target in the robot
-    frame (tf), shown as a marker in RViz. Motion is scripted. No policy is trained.
+    ROS 2 Jazzy vision-guided pick-and-place cell: cup detection to a TF
+    target, then a scripted 6-axis pick/place. No policy is trained.
   </description>
   <maintainer email="alimhannurekenov@gmail.com">Alimhan Nurekenov</maintainer>
   <license>MIT</license>

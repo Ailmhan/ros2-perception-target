@@ -31,7 +31,9 @@ setup(
             "detector = ros2_perception_target.detector_node:main",
             "target_tf = ros2_perception_target.target_tf_node:main",
             "scripted_motion = ros2_perception_target.scripted_motion_node:main",
+            "pick_place = ros2_perception_target.pick_place_node:main",
             "measure_latency = ros2_perception_target.measure_latency_node:main",
+            "measure_cycles = ros2_perception_target.measure_cycles_node:main",
         ],
     },
 )

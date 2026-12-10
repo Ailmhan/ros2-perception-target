@@ -1,0 +1,113 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Cell Size: 0.1
+      Plane Cell Count: 16
+      Color: 80; 80; 80
+      Reference Frame: <Fixed Frame>
+      Value: true
+    - Class: rviz_default_plugins/TF
+      Name: TF
+      Enabled: false
+      Frame Timeout: 15
+      Marker Scale: 0.08
+      Show Arrows: false
+      Show Axes: true
+      Show Names: false
+      Update Interval: 0
+      Value: false
+    - Class: rviz_default_plugins/RobotModel
+      Name: RobotModel
+      Enabled: true
+      Description Topic:
+        Value: /robot_description
+      Description Source: Topic
+      Visual Enabled: true
+      Alpha: 1
+      Value: true
+    - Class: rviz_default_plugins/Marker
+      Name: TargetMarker
+      Enabled: true
+      Topic:
+        Value: /perception/target_marker
+      Value: true
+    - Class: rviz_default_plugins/Marker
+      Name: PickMarker
+      Enabled: true
+      Topic:
+        Value: /cell/pick_marker
+      Value: true
+    - Class: rviz_default_plugins/Marker
+      Name: PlaceMarker
+      Enabled: true
+      Topic:
+        Value: /cell/place_marker
+      Value: true
+    - Class: rviz_default_plugins/Image
+      Name: DebugImage
+      Enabled: true
+      Topic:
+        Value: /perception/debug_image
+      Max Value: 1
+      Median window: 5
+      Min Value: 0
+      Normalize Range: true
+      Value: true
+    - Class: rviz_default_plugins/Pose
+      Name: TargetPose
+      Enabled: true
+      Topic:
+        Value: /perception/target
+      Shape: Axes
+      Axes Length: 0.06
+      Axes Radius: 0.006
+      Value: true
+  Enabled: true
+  Global Options:
+    Background Color: 42; 44; 48
+    Fixed Frame: base_link
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+  Transformation:
+    Current:
+      Class: rviz_default_plugins/TF
+  Value: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 1.50
+      Enable Stereo Rendering:
+        Stereo Eye Separation: 0.06
+        Stereo Focal Distance: 1
+        Swap Stereo Eyes: false
+        Value: false
+      Focal Point:
+        X: 0.22
+        Y: 0.00
+        Z: 0.12
+      Focal Shape Fixed Size: true
+      Focal Shape Size: 0.05
+      Invert Z Axis: false
+      Name: Current View
+      Near Clip Distance: 0.01
+      Pitch: 0.46
+      Target Frame: <Fixed Frame>
+      Value: Orbit (rviz_default_plugins)
+      Yaw: -1.18
+    Saved: ~
+Window Geometry:
+  Height: 920
+  Width: 1480
+  X: 24
+  Y: 28
